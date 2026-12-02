@@ -162,6 +162,8 @@ section.block{padding:88px 0}
 .pi{display:grid;grid-template-columns:320px 1fr;gap:56px;margin-top:20px}
 .pi-photo{aspect-ratio:4/5;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:var(--gold-soft);font-family:var(--serif);font-size:64px;position:relative;overflow:hidden}
 .pi-photo small{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#9a9bb0}
+.pi-photo.has-photo{background:var(--paper-2)}
+.pi-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .pi h2{font-size:38px}
 .pi .pos{color:var(--muted);margin:6px 0 20px}
 .kv{display:grid;grid-template-columns:110px 1fr;gap:10px 20px;font-size:15px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:30px}
