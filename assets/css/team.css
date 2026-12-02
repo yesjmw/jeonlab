@@ -1,0 +1,190 @@
+/* 구성원 페이지 스타일 (team.html, en/team.html 공용) */
+:root {
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #e4e4e7;
+  --accent: #8b1e2d; /* 경희 크림슨 계열 — 사이트 기본 색으로 바꿔 쓰세요 */
+  --bg-soft: #f7f7f8;
+  --radius: 12px;
+}
+
+.team-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+  color: var(--ink);
+  font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.team-page .page-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.team-page h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.team-page .page-intro {
+  color: var(--muted);
+  margin: 0 0 48px;
+  max-width: 640px;
+}
+
+.team-group { margin-bottom: 64px; }
+
+.team-group h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.team-group h2 .count {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* 카드 그리드 */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+.member-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.member-card:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.member-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--bg-soft);
+}
+
+.member-body { padding: 18px 20px 22px; }
+
+.member-name {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.member-name .alt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.member-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 2px 0 10px;
+}
+
+.member-affil {
+  font-size: 14px;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.member-history {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.member-history li {
+  position: relative;
+  padding-left: 12px;
+  margin-bottom: 4px;
+}
+
+.member-history li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* 팀장 카드: 가로형 */
+.member-card.lead {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  max-width: 760px;
+}
+
+.member-card.lead img {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.member-card.lead .member-body {
+  padding: 28px 32px;
+  align-self: center;
+}
+
+.member-card.lead .member-name { font-size: 24px; }
+
+@media (max-width: 640px) {
+  .member-card.lead { flex-direction: column; }
+  .member-card.lead img { width: 100%; }
+  .member-card.lead .member-body { padding: 18px 20px 22px; }
+}
+
+/* 언어 전환 */
+.lang-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.lang-switch a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switch a[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+}
