@@ -399,12 +399,36 @@ const PROJECTS = [
   ["Apr–Aug 2016","Asian Taekwondo Union","Development and institutionalization of new poomsae for the 2018 Asian Games","Research assistant"],
   ["Sep–Dec 2011","Kukkiwon","Development of new poomsae to strengthen the standing of the WTA (obesity and women's categories)","Co-investigator"]
 ];
-/* members: {name, info} ; info = one-line research interest, or degree · current position */
+/* members: {name, alt(Korean name), photo, info(affiliation), hist[history]} — empty groups are hidden */
 const GROUPS = [
-  {ko:"Research Faculty & Researchers", en:"연구교수 · 연구원", members:[]},
-  {ko:"Ph.D. Students", en:"박사과정", members:[]},
-  {ko:"M.S. Students", en:"석사과정", members:[]},
-  {ko:"Alumni", en:"졸업생", members:[], alumni:true}
+  {ko:"Team Leader", en:"팀장", members:[
+    {name:"Hyoseong Lee", alt:"이효성", photo:"images/team/lee-hyoseong.jpg",
+     info:"Team Leader, Sport Psychology Lab, Kyung Hee University",
+     hist:["Head of Administration, WTPTA", "Former member, Kukkiwon Taekwondo Demonstration Team", "Former Captain, Kyung Hee University Taekwondo Demonstration Team"]}
+  ]},
+  {ko:"Researchers", en:"연구원", members:[
+    {name:"Heeseo Kim", alt:"김희서", photo:"images/team/kim-heeseo.jpg",
+     info:"M.S. student, Dept. of Physical Education, Graduate School, Kyung Hee University",
+     hist:["Poomsae Coach, Team S Taekwondo", "Poomsae Coach, United Himchari Taekwondo Team", "World Taekwondo Demonstration Team (2026)", "Former member, Seoul Metropolitan Taekwondo Demonstration Team", "Former member, Gachon University Yongoreum Poomsae Team"]},
+    {name:"Suhyun Nam", alt:"남수현", photo:"images/team/nam-suhyun.jpg",
+     info:"M.S. student, Dept. of Physical Education, Graduate School, Kyung Hee University",
+     hist:["Member, Kyung Hee University Taekwondo Demonstration Team"]},
+    {name:"Sejin Hong", alt:"홍세진", photo:"images/team/hong-sejin.jpg",
+     info:"M.S. student, Graduate School of Physical Education, Kyung Hee University",
+     hist:["Head Instructor, Triple J Freestyle Poomsae Team", "Head Coach, Demonstration Team & Coach, Poomsae Team, Korea Nazarene University", "Former member, Kukkiwon Taekwondo Demonstration Team", "Former Captain, ROK Army Taekwondo Demonstration Team", "Former member, Suwon City Taekwondo Demonstration Team"]},
+    {name:"Woosub Shin", alt:"신우섭", photo:"images/team/shin-woosub.jpg",
+     info:"M.S. student, Graduate School of Physical Education, Kyung Hee University",
+     hist:["Korean National Team, 2022 World Taekwondo Poomsae Championships (Goyang)", "Korean National Team, 2022 Asian Taekwondo Poomsae Championships (Chuncheon)", "Korean National Team, 2023 FISU World University Games (Chengdu)", "Level 1 Sports-for-All Instructor (Taekwondo)", "Level 2 Professional Sports Instructor (Taekwondo)", "Level 3 Sport Psychology Counselor"]},
+    {name:"Boyoung Lee", alt:"이보영", photo:"images/team/lee-boyoung.jpg",
+     info:"M.S. student, Taekwondo Studies, Graduate School of Physical Education, Kyung Hee University",
+     hist:["Coach, Mirme", "Standing Breaking Referee, Korea Taekwondo Association", "Taekwondo Dance Instructor, Elementary School Arts Club"]},
+    {name:"Jisun Moon", alt:"문지선", photo:"images/team/moon-jisun.jpg",
+     info:"",
+     hist:["Korean National Team, 7th Asian Junior Taekwondo Poomsae Championships", "Level 2 Professional Sports Instructor (Taekwondo)", "Level 2 Youth Sports Instructor (Taekwondo)", "Level 3 Sport Psychology Counselor"]},
+    {name:"Yein Kim", alt:"김예인", photo:"images/team/kim-yein.jpg",
+     info:"B.A., Dept. of Taekwondo, Kosin University",
+     hist:["Owner & Head Instructor, Yedaham Taekwondo", "Former Deputy Secretary General, Sports Aerokick", "Former Coach, Jicheontae Taekwondo Demonstration Team"]}
+  ]}
 ];
 
 /* ---------- render ---------- */
@@ -417,12 +441,11 @@ document.getElementById("projects-list").innerHTML = PROJECTS.map(([w,o,t,r])=>{
   const cls = r==="Principal investigator"?"pi":(r==="Co-investigator"?"co":"");
   return `<div class="p-item"><div class="when">${esc(w)}</div><div><div class="org">${esc(o)}</div><h3>${esc(t)}</h3></div><span class="role ${cls}">${esc(r)}</span></div>`;
 }).join("");
-document.getElementById("groups").innerHTML = GROUPS.map(g=>{
-  const list = g.members.length ? g.members : [{name:"Name", info: g.alumni ? "Degree · Current position" : "Research interest (one line)"}];
-  return `<div class="group"><h3>${esc(g.ko)} <small>${esc(g.en)}</small></h3><div class="people">${
-    list.map(m=>`<div class="person"><div class="ph">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}">`:"PHOTO"}</div><b>${esc(m.name)}</b><span>${esc(m.info)}</span></div>`).join("")
-  }</div></div>`;
-}).join("");
+document.getElementById("groups").innerHTML = GROUPS.filter(g=>g.members.length).map(g=>
+  `<div class="group"><h3>${esc(g.ko)} <small>${esc(g.en)} · ${g.members.length}</small></h3><div class="people">${
+    g.members.map(m=>`<div class="person${m.photo?" has-photo":""}"><div class="ph">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">`:"PHOTO"}</div><b>${esc(m.name)}${m.alt?` <em>${esc(m.alt)}</em>`:""}</b>${m.info?`<span>${esc(m.info)}</span>`:""}${(m.hist&&m.hist.length)?`<ul class="hist">${m.hist.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}</div>`).join("")
+  }</div></div>`
+).join("");
 
 /* ---------- hash routing ---------- */
 const VIEWS = ["about","research","projects","publications","team","news"];

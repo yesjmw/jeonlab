@@ -398,12 +398,36 @@ const PROJECTS = [
   ["2016.04–08","아시아태권도연맹","2018 아시안게임 새 품새 개발 및 제도화 사업","보조연구원"],
   ["2011.09–12","국기원","WTA 위상강화를 위한 새 품새 개발 (비만, 여성 부문)","공동연구원"]
 ];
-/* members: {name, info} ; info = 관심분야 1줄 or 학위 · 현재 소속 */
+/* members: {name, alt(영문명), photo, info(소속 1줄), hist[이력]} — 빈 그룹은 화면에 표시되지 않음 */
 const GROUPS = [
-  {ko:"연구교수 · 연구원", en:"Research Faculty", members:[]},
-  {ko:"박사과정", en:"Ph.D. Students", members:[]},
-  {ko:"석사과정", en:"M.S. Students", members:[]},
-  {ko:"졸업생", en:"Alumni", members:[], alumni:true}
+  {ko:"팀장", en:"Team Leader", members:[
+    {name:"이효성", alt:"Hyoseong Lee", photo:"images/team/lee-hyoseong.jpg",
+     info:"경희대학교 스포츠심리학 연구실 팀장",
+     hist:["WTPTA 사무팀장", "전 국기원 시범단", "전 경희대학교 시범단 단장"]}
+  ]},
+  {ko:"연구원", en:"Researchers", members:[
+    {name:"김희서", alt:"Heeseo Kim", photo:"images/team/kim-heeseo.jpg",
+     info:"경희대학교 일반대학원 체육학과 석사과정",
+     hist:["현 팀에스 태권도 품새 코치", "현 유나이티드 힘차리 태권도 선수단 품새 코치", "2026 세계태권도연맹 시범단", "전 서울특별시 태권도 시범단", "전 가천대학교 용오름 품새선수단"]},
+    {name:"남수현", alt:"Suhyun Nam", photo:"images/team/nam-suhyun.jpg",
+     info:"경희대학교 일반대학원 체육학과 석사과정",
+     hist:["경희대학교 태권도 시범단 단원"]},
+    {name:"홍세진", alt:"Sejin Hong", photo:"images/team/hong-sejin.jpg",
+     info:"경희대학교 체육대학원 석사과정",
+     hist:["현 트리플제이 자유품새단 수석사범", "현 나사렛대학교 시범단 감독, 품새단 코치", "전 국기원 시범단 단원", "전 육군태권도시범대 주장", "전 수원시태권도시범단 단원"]},
+    {name:"신우섭", alt:"Woosub Shin", photo:"images/team/shin-woosub.jpg",
+     info:"경희대학교 체육대학원 석사과정",
+     hist:["2022 고양 세계태권도품새선수권대회 한국 국가대표", "2022 춘천 아시아태권도품새선수권 한국 국가대표", "2023 청두 세계대학경기대회 한국 국가대표", "1급 태권도 생활스포츠지도사", "2급 태권도 전문스포츠지도사", "3급 스포츠심리상담사"]},
+    {name:"이보영", alt:"Boyoung Lee", photo:"images/team/lee-boyoung.jpg",
+     info:"경희대학교 체육대학원 태권도학전공 석사과정",
+     hist:["현 미르메 코치", "현 대한태권도협회 격파 상임심판", "현 초등학교 예술 동아리 태권무 강사"]},
+    {name:"문지선", alt:"Jisun Moon", photo:"images/team/moon-jisun.jpg",
+     info:"",
+     hist:["제7회 청소년 아시아 품새선수권 국가대표", "2급 전문스포츠지도사(태권도)", "2급 유소년스포츠지도사(태권도)", "3급 스포츠심리상담사"]},
+    {name:"김예인", alt:"Yein Kim", photo:"images/team/kim-yein.jpg",
+     info:"고신대학교 태권도학과 학사",
+     hist:["현 예다함태권도원 관장", "전 스포츠에어로킥 사무차장", "전 지천태태권도시범단 코치"]}
+  ]}
 ];
 
 /* ---------- render ---------- */
@@ -416,12 +440,11 @@ document.getElementById("projects-list").innerHTML = PROJECTS.map(([w,o,t,r])=>{
   const cls = r==="연구책임자"?"pi":(r==="공동연구원"?"co":"");
   return `<div class="p-item"><div class="when">${esc(w)}</div><div><div class="org">${esc(o)}</div><h3>${esc(t)}</h3></div><span class="role ${cls}">${esc(r)}</span></div>`;
 }).join("");
-document.getElementById("groups").innerHTML = GROUPS.map(g=>{
-  const list = g.members.length ? g.members : [{name:"이름", info: g.alumni ? "학위 · 현재 소속" : "관심분야 1줄", ph:true}];
-  return `<div class="group"><h3>${esc(g.ko)} <small>${esc(g.en)}</small></h3><div class="people">${
-    list.map(m=>`<div class="person"><div class="ph">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}">`:"PHOTO"}</div><b>${esc(m.name)}</b><span>${esc(m.info)}</span></div>`).join("")
-  }</div></div>`;
-}).join("");
+document.getElementById("groups").innerHTML = GROUPS.filter(g=>g.members.length).map(g=>
+  `<div class="group"><h3>${esc(g.ko)} <small>${esc(g.en)} · ${g.members.length}</small></h3><div class="people">${
+    g.members.map(m=>`<div class="person${m.photo?" has-photo":""}"><div class="ph">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">`:"PHOTO"}</div><b>${esc(m.name)}${m.alt?` <em>${esc(m.alt)}</em>`:""}</b>${m.info?`<span>${esc(m.info)}</span>`:""}${(m.hist&&m.hist.length)?`<ul class="hist">${m.hist.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}</div>`).join("")
+  }</div></div>`
+).join("");
 
 /* ---------- hash routing ---------- */
 const VIEWS = ["about","research","projects","publications","team","news"];
