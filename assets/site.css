@@ -157,6 +157,9 @@ section.block{padding:88px 0}
 .book .spine b{font-family:var(--serif);font-size:18px;line-height:1.45;position:relative}
 .book .spine small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold-soft);position:relative}
 .book .info{padding:14px 18px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.book .spine.cover{background:var(--paper-2);padding:0;display:block}
+.book .spine.cover::after{display:none}
+.book .spine.cover img{width:100%;height:100%;object-fit:contain;display:block}
 
 /* ---------- team ---------- */
 .pi{display:grid;grid-template-columns:320px 1fr;gap:56px;margin-top:20px}
